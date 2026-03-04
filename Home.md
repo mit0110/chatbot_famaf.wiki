@@ -12,8 +12,6 @@ Desde el punto de vista técnico y organizacional, el sistema se diseña con tre
 
 ## Funcionalidad
 
-Modelo de Respuesta Basado en Contenido Enlatado
-
 El chatbot está diseñado bajo un enfoque estrictamente controlado, basado exclusivamente en respuestas previamente validadas por la institución. El sistema no genera información nueva ni improvisa contenido, sino que opera sobre un conjunto cerrado de preguntas y respuestas aprobadas.
 
 El flujo de procesamiento comienza con la ingesta de la consulta del usuario. Esta consulta se transforma en una representación semántica (embedding) y se compara contra los embeddings almacenados en la base vectorial gestionada en Pinecone. Se obtienen las cuatro preguntas semánticamente más cercanas, junto con sus respectivas respuestas y un score de similitud que actúa como indicador de confianza.
