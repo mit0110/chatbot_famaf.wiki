@@ -12,11 +12,39 @@ Desde el punto de vista técnico y organizacional, el sistema se diseña con tre
 
 ## Funcionalidad
 
-TODO poner una versión más técnica de lo que estaría en el README
+TODO poner una versión más técnica de lo que estaría en el README sobre como funciona. Básicamente que son preguntar enlatadas, que se le pre
 
 # Arquitectura
 
 TODO: Diagrama de la arquitectura incluyendo todos los componentes
+
+2. Arquitectura General
+
+La arquitectura del sistema está compuesta por módulos desacoplados que permiten orquestar las conversaciones, conectar con sistemas de inteligencia artificial, almacenar la base de conocimiento y monitorear el comportamiento del modelo en producción. El diseño prioriza simplicidad operativa, bajo costo de mantenimiento y trazabilidad completa de las interacciones.
+
+### n8n: Orquestación y definición del agente
+
+n8n se utiliza como motor de orquestación del sistema. En este módulo se define la lógica del agente conversacional, incluyendo el flujo de mensajes, la construcción de prompts, la invocación de modelos y la integración con servicios externos.
+
+n8n actúa como capa intermedia entre los canales de comunicación y los proveedores de inteligencia artificial. Recibe los mensajes provenientes de clientes como WhatsApp o Telegram, ejecuta las transformaciones necesarias y coordina las llamadas a los servicios de selección de respuesta. De esta forma, el comportamiento del agente no queda embebido en código rígido, sino que puede modificarse mediante flujos declarativos, lo que reduce el costo de evolución del sistema.
+
+### Pinecone: Almacenamiento vectorial
+
+Pinecone funciona como base de datos vectorial para almacenar representaciones numéricas (embeddings) de preguntas y respuestas validadas por la institución. Estas representaciones permiten realizar búsquedas semánticas sobre el contenido disponible, facilitando la recuperación de información relevante ante nuevas consultas.
+
+El uso de una base vectorial permite eliminar la dependencia de la generación libre del modelo y permite implementar estrategias de recuperación aumentada (RAG), contribuyendo a minimizar alucinaciones y mejorar la coherencia de las respuestas.
+
+### Panel administrativo personalizado
+
+El sistema incluye un panel administrativo desarrollado a medida que permite gestionar el corpus de preguntas y respuestas institucionales. A través de esta interfaz es posible agregar, modificar o eliminar entradas, lo que impacta directamente en el conocimiento disponible para el chatbot.
+
+Este componente cumple un rol clave en la gobernanza del contenido. Permite que el control del conocimiento permanezca en manos de la facultad, sin requerir intervención técnica directa en la infraestructura del agente. Además, facilita la actualización continua de la información ante cambios normativos o administrativos.
+
+### Langfuse: Observabilidad y trazabilidad (opcional)
+
+Langfuse se emplea para registrar y analizar las trazas generadas durante la interacción con los modelos de lenguaje. Cada llamada al LLM queda asociada a su prompt, contexto, respuesta y metadatos relevantes, lo que permite auditar el comportamiento del sistema.
+
+Este componente es central para detectar alucinaciones, analizar degradaciones en la calidad de respuesta y comprender el impacto de cambios en prompts o configuraciones. La observabilidad no se limita a métricas de infraestructura, sino que incluye métricas semánticas y de desempeño del modelo.
 
 # Instrucciones de instalación
 
