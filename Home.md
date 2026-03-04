@@ -12,7 +12,19 @@ Desde el punto de vista técnico y organizacional, el sistema se diseña con tre
 
 ## Funcionalidad
 
-TODO poner una versión más técnica de lo que estaría en el README sobre como funciona. Básicamente que son preguntar enlatadas, que se le pre
+Modelo de Respuesta Basado en Contenido Enlatado
+
+El chatbot está diseñado bajo un enfoque estrictamente controlado, basado exclusivamente en respuestas previamente validadas por la institución. El sistema no genera información nueva ni improvisa contenido, sino que opera sobre un conjunto cerrado de preguntas y respuestas aprobadas.
+
+El flujo de procesamiento comienza con la ingesta de la consulta del usuario. Esta consulta se transforma en una representación semántica (embedding) y se compara contra los embeddings almacenados en la base vectorial gestionada en Pinecone. Se obtienen las cuatro preguntas semánticamente más cercanas, junto con sus respectivas respuestas y un score de similitud que actúa como indicador de confianza.
+
+Las respuestas recuperadas, sus scores y un conjunto de instrucciones explícitas, se envían a un modelo de lenguaje (por ejemplo, Google Gemini). El modelo no tiene libertad generativa plena: su comportamiento está estrictamente condicionado por las siguientes reglas:
+
+En primer lugar, si el score más alto supera un umbral predefinido y la respuesta asociada efectivamente responde a la consulta del usuario, el modelo debe devolver cuál es la respuesta. El sistema final mostrará en el mensaje el texto almacenado en la base de datos, asegurando la fidelidad de las respuestas.
+
+En segundo lugar, si los scores de similitud son bajos y las respuestas recuperadas resultan irrelevantes para la consulta, se ejecuta un mecanismo de fallback. El sistema responde con un mensaje estándar indicando que no dispone de información suficiente para responder la consulta y sugiriendo canales formales de contacto.
+
+En tercer lugar, existe una regla de derivación obligatoria a atención humana. Si la consulta está relacionada con violencia de género, acoso (sexual, laboral o académico), discriminación, situaciones de conflicto interpersonal dentro de la facultad o denuncias de conductas inapropiadas, el sistema no intenta responder automáticamente. En estos casos, el chatbot debe emitir un mensaje de derivación hacia los canales institucionales correspondientes. Esta regla opera como salvaguarda ética y organizacional, evitando que situaciones sensibles sean tratadas por un sistema automatizado.
 
 # Arquitectura
 
