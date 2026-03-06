@@ -63,3 +63,35 @@ Este componente es central para detectar alucinaciones, analizar degradaciones e
 ## langfuse y admin panel
 
 ## otros
+
+# Estructura del repositorio 
+
+.
+├── admin_panel/
+├── data/
+├── infra/
+├── notebooks/
+└── workflows/
+    ├── canned_responses/
+    ├── rag/
+    └── evaluation/
+
+**admin_panel/**
+Contiene los archivos que conforman el panel de administración.
+
+**data/**
+Bases de conocimiento desarrolladas y utilizadas durante el desarrollo y evaluación del chatbot.
+
+**infra/**
+ Configuración de infraestructura y deployment (Docker, docker-compose, networking entre servicios, etc.).
+
+**notebooks/**
+Notebooks utilizados para procesar y analizar los datos de evaluación del proyecto.
+
+**workflows/**
+ Workflows de n8n que implementan la lógica del sistema.
+
+- **canned_responses/**: arquitectura principal del chatbot basada en respuestas predefinidas.
+- **rag/**: workflows que utilizan **Retrieval-Augmented Generation (RAG)**.  
+   ⚠️ Estas versiones permiten que el chatbot genere respuestas utilizando modelos de AI.
+- **evaluation/**: flujos utilizados para evaluar el comportamiento y la performance de las distintas versiones desarrolladas durante el proyecto.
