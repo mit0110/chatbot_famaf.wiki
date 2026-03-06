@@ -72,7 +72,7 @@ Este componente es central para detectar alucinaciones, analizar degradaciones e
 ├── data/
 ├── infra/
 ├── notebooks/
-└── workflows/
+└── [workflows/](workflows)
     ├── canned_responses/
     ├── rag/
     └── evaluation/
@@ -90,7 +90,7 @@ Bases de conocimiento desarrolladas y utilizadas durante el desarrollo y evaluac
 **notebooks/**
 Notebooks utilizados para procesar y analizar los datos de evaluación del proyecto.
 
-**workflows/**
+[**workflows/**](workflows)
  Workflows de n8n que implementan la lógica del sistema.
 
 - **canned_responses/**: arquitectura principal del chatbot basada en respuestas predefinidas.
