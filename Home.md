@@ -66,15 +66,17 @@ Este componente es central para detectar alucinaciones, analizar degradaciones e
 
 # Estructura del repositorio 
 
-`.`
-`├── admin_panel/`
-`├── data/`
-`├── infra/`
-`├── notebooks/`
-`└── workflows/`
-    `├── canned_responses/`
-    `├── rag/`
-    `└── evaluation/`
+``` text
+.
+├── admin_panel/
+├── data/
+├── infra/
+├── notebooks/
+└── workflows/
+    ├── canned_responses/
+    ├── rag/
+    └── evaluation/
+```
 
 **admin_panel/**
 Contiene los archivos que conforman el panel de administración.
