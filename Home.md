@@ -95,5 +95,5 @@ Notebooks utilizados para procesar y analizar los datos de evaluación del proye
 
 - **canned_responses/**: arquitectura principal del chatbot basada en respuestas predefinidas.
 - **rag/**: workflows que utilizan **Retrieval-Augmented Generation (RAG)**.  
-   ⚠️ Estas versiones permiten que el chatbot genere respuestas utilizando modelos de AI.
+   ⚠️ Estas versiones permiten que el chatbot genere respuestas utilizando modelos de IA.
 - **evaluation/**: flujos utilizados para evaluar el comportamiento y la performance de las distintas versiones desarrolladas durante el proyecto.
