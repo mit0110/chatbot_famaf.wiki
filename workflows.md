@@ -1,5 +1,7 @@
 # Workflows
 
+<img width="640" height="256" src="https://github.com/user-attachments/assets/58e8206a-4b65-45c5-aa90-38b0fbb3af58" alt="Logo n8n" style="display: block; margin: 0 auto;">
+
 El directorio **`workflows/`** contiene todos los flujos de trabajo de n8n utilizados durante el desarrollo del proyecto.
 
 ## Estructura del Directorio
