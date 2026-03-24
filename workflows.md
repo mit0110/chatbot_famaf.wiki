@@ -17,7 +17,7 @@ Dentro de este directorio encontraremos:
 
 * Una carpeta **`experimental/`** que contiene iteraciones anteriores, flujos de prueba o usados en experimentos.
 * Un workflow **`create-question-embedding-webhook`** para alimentar la base de conocimiento del bot, usado por el panel de administrador **en producción**.
-* Un workflow **`score-gated-rag-v2-secure`** que la **versión de producción del bot**.
+* Un workflow **`score-gated-rag-v2-secure`** que es la **versión de producción del bot**.
 
 #### [`experimental/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/canned-responses/experimental)
 
@@ -29,7 +29,7 @@ Hay cuatro tipos de flujos dentro de él:
 
 * **`telegram-faq-bot`**: workflows que reciben un mensaje vía **Telegram** y **responden** mediante algún mecanismo que depende del workflow **solo usando modelos de embeddings**, sin un LLM.
 
-* **`create-question-embedding`**: workflows encargados de **alimentar la base de conocimiento del bot**. La mayoría, procesan un archivo `.csv` con un formato específico y generan los **embeddings** para incrustarlos en la base de datos vectorial.
+* **`create-question-embedding`**: workflows encargados de **alimentar la base de conocimiento del bot**. La mayoría procesan un archivo `.csv` con un formato específico y generan los **embeddings** para incrustarlos en la base de datos vectorial.
 
 * **`scored-gated-rag/`**: workflows que extraen preguntas similares de la base de conocimiento y utilizan un modelo de lenguaje para **decidir si responder** (o derivar la consulta) y **qué respuesta predefinida utilizar**.
 
@@ -61,7 +61,7 @@ Este workflow realiza la **vectorización** y la **ingesta** de las preguntas. P
 
 ##### [`scored-gated-rag/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/canned-responses/experimental/scored-gated-rag)
 
-En los flujos de este directorio, se reemplaza el umbral estático (*threshold*) por un **modelo de lenguaje**. El modelo, analiza dinámicamente los resultados recuperados de acuerdo a la consulta recibida para decidir si la puntuación de similitud es suficiente para entragar una de las respuestas enlatadas o si debe usar un mensaje de *fallback*.
+En los flujos de este directorio, se reemplaza el umbral estático (*threshold*) por un **modelo de lenguaje**. El modelo analiza dinámicamente los resultados recuperados de acuerdo a la consulta recibida para decidir si la puntuación de similitud es suficiente para entregar una de las respuestas enlatadas o si debe usar un mensaje de *fallback*.
 
 > ⚠️ Estos workflows incluyen un **filtrado de consultas sensibles** (violencia, acoso o discriminación) para brindar medios de contacto donde puedan ser atendidas por un humano.
 
@@ -100,7 +100,7 @@ Este subdirectorio contiene workflows que utilizan un LLM para **reformular la c
 
 ![Imagen del workflow create-question-embedding-webhook](assets/create-question-embedding-webhook.png)
 
-A diferencia del flujos para generar *embeddings* manualmente (haciendo clic sobre *"Execute workflow"* dentro de n8n), este workflow se ejecuta automáticamente mediante un nodo **Webhook**. Es decir, se ejecuta cada vez que recibe una petición **POST** con las preguntas a cargar en la base de conocimiento.
+A diferencia de los flujos para generar *embeddings* manualmente (haciendo clic sobre *"Execute workflow"* dentro de n8n), este workflow se ejecuta automáticamente mediante un nodo **Webhook**. Es decir, se ejecuta cada vez que recibe una petición **POST** con las preguntas a cargar en la base de conocimiento.
 
 **Lógica de actualización:** el flujo al ejecutarse **limpia el *namespace*** de Pinecone antes de cargar las preguntas recibidas a través de la petición.
 
@@ -112,7 +112,7 @@ A diferencia del flujos para generar *embeddings* manualmente (haciendo clic sob
 
 La **versión v2 secure** extiende la funcionalidad de la [versión 2](#score-gated-rag-v2), mejorando la **seguridad** y el **uso eficiente de los recursos**. Los cambios principales son:
 
-1. **Filtrado de Entrada**: el flujo ahora solo procesa **mensajes de texto**. Cualquier otro tipo de mensaje (imágenes, audios, vídeos, stickers o emojis) es filtrado al principio evitando llamadas inncecesarias a los modelos, respondiendo con un mensaje predeterminado solicitando el tipo adecuado.
+1. **Filtrado de Entrada**: el flujo ahora solo procesa **mensajes de texto**. Cualquier otro tipo de mensaje (imágenes, audios, vídeos, stickers o emojis) es filtrado al principio evitando llamadas innecesarias a los modelos, respondiendo con un mensaje predeterminado solicitando el tipo adecuado.
 2. **Mensaje de Errores en el Agente**: se responde con un **mensaje de error predeterminado y configurable** en caso de que el agente falle en la respuesta.
 
 
@@ -123,7 +123,7 @@ Este directorio agrupa los flujos usados para **experimentación, validación y 
 Contenido del directorio:
 * **`embeddings/`**: Contiene los workflows utilizados para evaluar y comparar diferentes modelos de *embedding*. Estos flujos fueron usados para la experimentación [*embedding benchmark*](https://docs.google.com/document/d/1EC6ADsilP3oBhF6OFeuoPqWHkgeqJGgf4ot6L1j5cTw/edit?tab=t.3c230qo5g17q#heading=h.wj3xnpx99z42), sobre la que basamos la elección del modelo de producción.
 * **`score-gated-rag`**: Workflows dedicados a medir el rendimiento de las arquitecturas `score-gated-rag-vX`.
-* **`generate_traces`**: Flujos que guardan información de ejecuciones de arqutecturas en Langfuse sobre un conjunto de datos para su posterior análisis.
+* **`generate_traces`**: Flujos que guardan información de ejecuciones de arquitecturas en Langfuse sobre un conjunto de datos para su posterior análisis.
 * **`evaluation_metrics`**: Workflows que usan la información almacenada en las trazas para calcular métricas de desempeño (como *accuracy*).
 
 #### [`embeddings/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/evaluation/embeddings)
@@ -157,8 +157,8 @@ Este flujo cruza los datos recuperados de las trazas con los valores esperados d
 En este directorio se encuentran los flujos de evaluación para las arquitecturas `scored-gated-rag-vX`. Estos flujos incluyen algunas mejoras como un nodo de configuración donde definir el **dataset a evaluar**, la **URL de Langfuse** y el **nombre** con el que se guardarán las trazas.
 
 La lógica de evaluación está dividida en dos fases:
-* **Generación de Trazas**: Workflows encargados de ejecutar las consultas del dataset, **generar las trazas** de ejeución en Langfuse y llamar a **cualquiera de los evaluadores**.
-* **Calculo de Métricas (Evaluación)**: Flujos que procesan las trazas generadas para obtener métricas de rendimiento, tales como ***Accuracy***, ***WildBench*** (basado en [este paper](https://allenai.github.io/WildBench/WildBench_paper.pdf)) o la combinación de **ambas**.
+* **Generación de Trazas**: Workflows encargados de ejecutar las consultas del dataset, **generar las trazas** de ejecución en Langfuse y llamar a **cualquiera de los evaluadores**.
+* **Cálculo de Métricas (Evaluación)**: Flujos que procesan las trazas generadas para obtener métricas de rendimiento, tales como ***Accuracy***, ***WildBench*** (basado en [este paper](https://allenai.github.io/WildBench/WildBench_paper.pdf)) o la combinación de **ambas**.
 
 
 ##### `generate_traces_score-gated-rag-v1`
@@ -205,7 +205,7 @@ Calcula la métrica **Accuracy** y también genera un **registro del *benchmark 
 
 Este directorio contiene una **prueba de concepto** de un Agente RAG que guarda las preguntas y respuestas en su base de conocimiento para luego extraer la información que necesita para generar la respuesta que le entregará al usuario.
 
-El agente RAG está divido en dos fases:
+El agente RAG está dividido en dos fases:
 
 * **Fase de ingesta (`rag_ingestion`)**: Se construye la base de conocimientos del bot insertando *embeddings* de preguntas frecuentes con sus respectivas respuestas a una base de datos vectorial en Pinecone.
 * **Fase de Consulta (`rag_query` y `rag_query_ollama_ccad`)**: El agente RAG que responde a las consultas que le llegan vía Telegram recuperando la información desde la base de conocimientos.
