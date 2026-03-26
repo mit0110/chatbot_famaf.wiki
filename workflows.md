@@ -6,6 +6,32 @@ El directorio **`workflows/`** contiene todos los flujos de trabajo de n8n utili
 
 ## Estructura del Directorio
 
+```
+workflows/
+├── canned-responses/
+│   ├── chatbot-telegram.json
+│   ├── chatbot-whatsapp.json
+│   ├── create-question-embedding-webhook.json
+|   ├── experimental/ 
+│        ├── scored-gated-rag/
+│        |   ├── score-gated-rag-v1.json
+│        |   ├── score-gated-rag-v2.json
+│        |   └── score-gated-rag-v2-secure.json
+|        ├── multiturn/
+|        |   ├── rag_query_ollama_ccad-memory-gen-V1.json
+|        |   └── rag_query_ollama_ccad-memory-gen-V2.json
+|        ├── chatbot-telegram.json
+|        ├── create-question-embedding-via-admin.json
+|        ├── create-question-embedding.json
+├── evaluation/
+│   ├── embeddings/
+│   │   └── embedding_latency.json
+│   ├── evaluation_metrics/
+│   ├── generate_traces/
+│   └── scored-gated-rag/
+└── rag/
+```
+
 El directorio se divide de acuerdo a la **lógica usada para responder** y su **propósito** (operativo o de evaluación):
 * **`canned-responses/`**: workflows que responden con **respuestas predefinidas** y revisadas, extraídas de una base de datos vectorial usando búsqueda semántica.
     * Contiene la versión de **producción**.
