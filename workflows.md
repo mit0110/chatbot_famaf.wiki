@@ -19,7 +19,7 @@ Dentro de este directorio encontraremos:
 
 * Una carpeta **`experimental/`** que contiene iteraciones anteriores, flujos de prueba o usados en experimentos.
 * Un workflow **`create-question-embedding-webhook`** para alimentar la base de conocimiento del bot, usado por el panel de administrador **en producción**.
-* Un workflow **`score-gated-rag-v2-secure`** que es la **versión de producción del bot**.
+* Un workflow **`chatbot-whatsapp`** que es la **versión de producción del bot** para WhatsApp.
 
 #### [`experimental/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/canned-responses/experimental)
 
@@ -55,6 +55,17 @@ A diferencia de la versión simple, este flujo usa un **umbral de similitud (thr
 
 Extiende la versión con el umbral incorporando **Rate Limiting** con un nodo Redis para proteger los recursos. De manera que solo procesa la consulta si el usuario no excede el límite de **30 mensajes por minuto** (parámetros configurables). Si el usuario alcanza ese límite, le responde con un aviso.
 
+##### [`chatbot-telegram`](https://github.com/mit0110/chatbot_famaf/blob/whatsapp-integration/workflows/canned-responses/experimental/chatbot-telegram.json)
+
+![Imagen del workflow chatbot-telegram](assets/chatbot-telegram.png)
+
+Este workflow es una **versión de producción para Telegram** conformado por la seguridad y la protección de los recursos presentes en los flujos `telegram-faq-bot-rate-limit` y `score-gated-rag-v2-secure`, aplicando un filtro para las entradas que evita: **exceso de solicitudes** y **mensajes con formatos no soportados**, informando al usuario en cada caso.
+
+> 💡 El nodo "Establecer Campos para Rate Limiting" permite configurar la cantidad de peticiones `message_limit_per_duration` y en qué intervalo de tiempo (`duration_in_sconds`).
+
+Si el mensaje pasa por esos filtros, utiliza un LLM (Agente RAG) para decidir si entregar al usuario una **respuesta predefinida**, un contacto para **derivar los casos sensibles** o usar un *fallback*. Una vez entregada la respuesta, **se guarda la entrada, la salida y la latencia en Langfuse** para mantener un seguimiento del chatbot.
+
+
 ##### [`create-question-embedding`](https://github.com/mit0110/chatbot_famaf/blob/main/workflows/canned-responses/experimental/create-question-embedding.json)
 
 ![Imagen del workflow create-question-embedding](assets/create-question-embedding.png)
@@ -86,6 +97,15 @@ Esta versión cambia ligeramente la arquitectura de decisión, los cambios princ
 * **Nodos de Código**: se reemplazaron los nodos *Edit Fields (Set)* por **nodos Code**. Este cambio elimina los errores de formato.
 * **Punto de corte configurable**: ahora es posible ajustar el umbral de similitud (*threshold*) para adaptarlo a diferentes modelos de embedding.
 
+###### [`score-gated-rag-v2-secure`](https://github.com/mit0110/chatbot_famaf/blob/main/workflows/canned-responses/score-gated-rag-v2-secure.json)
+
+![Imagen del workflow score-gated-rag-v2](assets/score-gated-rag-v2-secure.png)
+
+La **versión v2 secure** extiende la funcionalidad de la versión 2, mejorando la **seguridad** y el **uso eficiente de los recursos**. Los cambios principales son:
+
+1. **Filtrado de Entrada**: el flujo ahora solo procesa **mensajes de texto**. Cualquier otro tipo de mensaje (imágenes, audios, vídeos, stickers o emojis) es filtrado al principio evitando llamadas innecesarias a los modelos, respondiendo con un mensaje predeterminado solicitando el tipo adecuado.
+2. **Mensaje de Errores en el Agente**: se responde con un **mensaje de error predeterminado y configurable** en caso de que el agente falle en la respuesta.
+
 ##### [`multiturn/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/canned-responses/experimental/multiturn)
 
 Este subdirectorio contiene workflows que utilizan un LLM para **reformular la consulta** de Telegram, incluyendo información de mensajes anteriores si el modelo la considera relevante para optimizar la búsqueda de la **respuesta enlatada** en Pinecone. Su nombre proviene de la posibilidad de generar **interacciones multi-turno** (especificamente en la v2) volviendo a preguntar cuando falte contexto para responder.
@@ -108,14 +128,11 @@ A diferencia de los flujos para generar *embeddings* manualmente (haciendo clic 
 
 > 💡 Fue creado con el objetivo de automatizar la carga de datos directamente desde el *admin panel*.
 
-#### [`score-gated-rag-v2-secure`](https://github.com/mit0110/chatbot_famaf/blob/main/workflows/canned-responses/score-gated-rag-v2-secure.json)
+#### [`chatbot-whatsapp`](https://github.com/mit0110/chatbot_famaf/blob/whatsapp-integration/workflows/canned-responses/chatbot-whatsapp.json)
 
-![Imagen del workflow score-gated-rag-v2](assets/score-gated-rag-v2-secure.png)
+![Imagen del workflow chatbot-whatsapp](assets/chatbot-whatsapp.png)
 
-La **versión v2 secure** extiende la funcionalidad de la [versión 2](#score-gated-rag-v2), mejorando la **seguridad** y el **uso eficiente de los recursos**. Los cambios principales son:
-
-1. **Filtrado de Entrada**: el flujo ahora solo procesa **mensajes de texto**. Cualquier otro tipo de mensaje (imágenes, audios, vídeos, stickers o emojis) es filtrado al principio evitando llamadas innecesarias a los modelos, respondiendo con un mensaje predeterminado solicitando el tipo adecuado.
-2. **Mensaje de Errores en el Agente**: se responde con un **mensaje de error predeterminado y configurable** en caso de que el agente falle en la respuesta.
+Este workflow es la **versión de producción para WhatsApp**. Mantiene el **filtrado de formato sobre las entradas** (solo texto) y ***Rate Limiting*** para proteger la infraestructura usada en [la versión para Telegram](https://github.com/mit0110/chatbot_famaf/blob/whatsapp-integration/workflows/canned-responses/experimental/chatbot-telegram.json). En su parte central, utiliza un modelo de lenguaje como evaluador para seleccionar la mejor respuesta predefinida, derivar casos sensibles o usar *fallback*. Además, incluye el guardado en Langfuse de la traza y envío de mensajes en caso de que suceda algún error procesando la consulta.
 
 
 ### [`evaluation/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/evaluation) (evaluación)
@@ -126,7 +143,7 @@ Contenido del directorio:
 * **`embeddings/`**: Contiene los workflows utilizados para evaluar y comparar diferentes modelos de *embedding*. Estos flujos fueron usados para la experimentación [*embedding benchmark*](https://docs.google.com/document/d/1EC6ADsilP3oBhF6OFeuoPqWHkgeqJGgf4ot6L1j5cTw/edit?tab=t.3c230qo5g17q#heading=h.wj3xnpx99z42), sobre la que basamos la elección del modelo de producción.
 * **`score-gated-rag`**: Workflows dedicados a medir el rendimiento de las arquitecturas `score-gated-rag-vX`.
 * **`generate_traces`**: Flujos que guardan información de ejecuciones de arquitecturas en Langfuse sobre un conjunto de datos para su posterior análisis.
-* **`evaluation_metrics`**: Workflows que usan la información almacenada en las trazas para calcular métricas de desempeño (como *accuracy*).
+* **`evaluation_metrics`**: Workflows que usan la información falmacenada en las trazas para calcular métricas de desempeño (como *accuracy*).
 
 #### [`embeddings/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/evaluation/embeddings)
 
