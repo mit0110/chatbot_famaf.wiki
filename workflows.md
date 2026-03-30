@@ -48,9 +48,9 @@ workflows/
 |   ├── generate_traces_v2.json
 |   └── generate_traces_v3.json
 └── rag/
-|   ├── rag_ingestion.json
-|   ├── rag_query.json
-|   └── rag_query_ollama_ccad.json
+    ├── rag_ingestion.json
+    ├── rag_query.json
+    └── rag_query_ollama_ccad.json
 ```
 
 El directorio se divide de acuerdo a la **lógica usada para responder** y su **propósito** (operativo o de evaluación):
