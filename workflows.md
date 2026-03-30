@@ -9,27 +9,48 @@ El directorio **`workflows/`** contiene todos los flujos de trabajo de n8n utili
 ```
 workflows/
 ├── canned-responses/
-│   ├── chatbot-telegram.json
 │   ├── chatbot-whatsapp.json
 │   ├── create-question-embedding-webhook.json
-|   ├── experimental/ 
+|   └── experimental/
+|        ├── multiturn/
+|        |   ├── rag_query_ollama_ccad-memory-gen-V1.json
+|        |   └── rag_query_ollama_ccad-memory-gen-V2.json
 │        ├── scored-gated-rag/
 │        |   ├── score-gated-rag-v1.json
 │        |   ├── score-gated-rag-v2.json
 │        |   └── score-gated-rag-v2-secure.json
-|        ├── multiturn/
-|        |   ├── rag_query_ollama_ccad-memory-gen-V1.json
-|        |   └── rag_query_ollama_ccad-memory-gen-V2.json
 |        ├── chatbot-telegram.json
-|        ├── create-question-embedding-via-admin.json
 |        ├── create-question-embedding.json
+|        ├── create-question-embedding-via-admin.json
+|        ├── telegram-faq-bot.json
+|        ├── telegram-faq-bot-threshold.json
+|        └── telegram-faq-bot-rate-limit.json
 ├── evaluation/
 │   ├── embeddings/
-│   │   └── embedding_latency.json
-│   ├── evaluation_metrics/
-│   ├── generate_traces/
-│   └── scored-gated-rag/
+|   |   ├── embedding_metrics.json
+|   |   ├── embedding_latency.json
+|   |   └── embedding_generate_traces.json
+|   ├── helpers/
+|   |   ├── RAG_no_memory.json
+|   |   ├── get_execution_info.json
+|   |   ├── save_metrics.json
+|   |   └── save_traces_to_langfuse.json
+|   ├── scored-gated-rag/
+|   |   ├── evaluation_metrics_accuracy+wildbench.json
+|   |   ├── evaluation_metrics_accuracy.json
+|   |   ├── evaluation_wildbench.json
+|   |   ├── generate_traces_score-gated-rag-v1.json
+|   |   ├── generate_traces_score-gated-rag-v2.json
+|   |   └── generate_traces_score-gated-rag-v2-multiturno.json
+│   ├── evaluation_metrics.json
+|   ├── generate_traces.json
+|   ├── generate_traces_threshold.json
+|   ├── generate_traces_v2.json
+|   └── generate_traces_v3.json
 └── rag/
+|   ├── rag_ingestion.json
+|   ├── rag_query.json
+|   └── rag_query_ollama_ccad.json
 ```
 
 El directorio se divide de acuerdo a la **lógica usada para responder** y su **propósito** (operativo o de evaluación):
