@@ -8,7 +8,7 @@ Desde el punto de vista técnico y organizacional, el sistema se diseña con tre
 * Confiabilidad de la información: minimizar las alucinaciones propias de los modelos de lenguaje mediante el uso de fuentes controladas, validación de contexto y restricciones en la generación.
 * Seguridad y privacidad: garantizar que no se exponga información sensible y que el acceso esté adecuadamente autenticado cuando corresponda.
 * Bajo costo de adopción y mantenimiento: permitir una instalación simple, con requerimientos mínimos de infraestructura y sin necesidad de equipos técnicos dedicados para su operación diaria.
-* Integración multiplataforma: este bot puede ser integrado tanto con Telegram como con WhatsApp, y funciona con múltiples backends como Gemini.
+* Integración multiplataforma: este bot puede ser integrado tanto con Telegram como con WhatsApp, y funciona con múltiples backends como Gemini, Ollama y OpenAI.
 
 ## Funcionalidad
 
@@ -26,9 +26,22 @@ En tercer lugar, existe una regla de derivación obligatoria a atención humana.
 
 # Arquitectura
 
-TODO: Diagrama de la arquitectura incluyendo todos los componentes
+```mermaid
+flowchart TD
+    User((🧑‍🎓 Estudiante))
+    n8n("⚙️ n8n <br />(chatbot-whatsapp.json)")
+    Redis[(⚡ Redis)]
+    Pinecone[(🧠 Pinecone)]
+    LLM[🤖 Modelo de Lenguaje]
+    Langfuse([📊 Langfuse])
 
-2. Arquitectura General
+    User -->|"1. Consulta"| n8n
+    n8n -->|"2. Verifica límite de uso"| Redis
+    n8n -->|"3. Recupera contexto"| Pinecone
+    n8n -->|"4. Envía Prompt + Contexto"| LLM
+    n8n -->|"5. Respuesta final"| User
+    n8n -.->|"6. Registra métricas"| Langfuse
+```
 
 La arquitectura del sistema está compuesta por módulos desacoplados que permiten orquestar las conversaciones, conectar con sistemas de inteligencia artificial, almacenar la base de conocimiento y monitorear el comportamiento del modelo en producción. El diseño prioriza simplicidad operativa, bajo costo de mantenimiento y trazabilidad completa de las interacciones.
 
@@ -56,44 +69,25 @@ Langfuse se emplea para registrar y analizar las trazas generadas durante la int
 
 Este componente es central para detectar alucinaciones, analizar degradaciones en la calidad de respuesta y comprender el impacto de cambios en prompts o configuraciones. La observabilidad no se limita a métricas de infraestructura, sino que incluye métricas semánticas y de desempeño del modelo.
 
-# Instrucciones de instalación
+## Estructura del repositorio
+La organización de las carpetas dentro del proyecto es la siguiente:
 
-## n8n
-
-## langfuse y admin panel
-
-## otros
-
-# Estructura del repositorio 
-
-``` text
-.
+```text
 ├── admin_panel/
 ├── data/
 ├── infra/
 ├── notebooks/
-└── [workflows/](workflows)
+└── workflows/
     ├── canned_responses/
     ├── rag/
     └── evaluation/
 ```
 
-**admin_panel/**
-Contiene los archivos que conforman el panel de administración.
-
-**data/**
-Bases de conocimiento desarrolladas y utilizadas durante el desarrollo y evaluación del chatbot.
-
-**infra/**
- Configuración de infraestructura y deployment (Docker, docker-compose, networking entre servicios, etc.).
-
-**notebooks/**
-Notebooks utilizados para procesar y analizar los datos de evaluación del proyecto.
-
-[**workflows/**](workflows)
- Workflows de n8n que implementan la lógica del sistema.
-
-- **canned_responses/**: arquitectura principal del chatbot basada en respuestas predefinidas.
-- **rag/**: workflows que utilizan **Retrieval-Augmented Generation (RAG)**.  
-   ⚠️ Estas versiones permiten que el chatbot genere respuestas utilizando modelos de IA.
-- **evaluation/**: flujos utilizados para evaluar el comportamiento y la performance de las distintas versiones desarrolladas durante el proyecto.
+* **`admin_panel/`**: contiene el código de la interfaz web para gestionar la base de conocimiento del bot.
+* **`data/`**: almacena las bases de conocimiento y los conjuntos de datos utilizados durante el desarrollo y la evaluación del chatbot.
+* **`infra/`**: agrupa todo lo relacionado con la infraestructura y el despliegue del ecosistema (archivo Docker Compose y `.env` de ejemplo para su configuración).
+* **`notebooks/`**: incluye los *Jupyter Notebooks* utilizados para calcular métricas, evaluar resultados y analizar el comportamiento del sistema.
+* **`workflows/`**: contiene todos los flujos exportados de n8n que implementan la lógica del sistema, divididos según su propósito:
+  * **`canned_responses/`**: arquitectura de un chatbot con respuestas predefinidas (**versión de producción**).
+  * **`rag/`**: flujos que implementan una arquitectura RAG (Retrieval-Augmented Generation) en una versión experimental.
+  * **`evaluation/`**: flujos creados para automatizar la evaluación y calcular métricas de las distintas versiones del chatbot que se desarrollaron a lo largo del proyecto.
