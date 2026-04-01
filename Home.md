@@ -279,36 +279,25 @@ ngrok http 5678 --domain=tu-subdominio-ngrok.ngrok-free.dev
 
 Abrí en el navegador: `https://tu-subdominio-ngrok.ngrok-free.dev`
 
-# Estructura del repositorio 
+## 📂 Estructura del repositorio
+La organización de las carpetas dentro del proyecto es la siguiente:
 
-``` text
-.
+```text
 ├── admin_panel/
 ├── data/
 ├── infra/
 ├── notebooks/
-└── [workflows/](workflows)
+└── workflows/
     ├── canned_responses/
     ├── rag/
     └── evaluation/
 ```
 
-**admin_panel/**
-Contiene los archivos que conforman el panel de administración.
-
-**data/**
-Bases de conocimiento desarrolladas y utilizadas durante el desarrollo y evaluación del chatbot.
-
-**infra/**
- Configuración de infraestructura y deployment (Docker, docker-compose, networking entre servicios, etc.).
-
-**notebooks/**
-Notebooks utilizados para procesar y analizar los datos de evaluación del proyecto.
-
-[**workflows/**](workflows)
- Workflows de n8n que implementan la lógica del sistema.
-
-- **canned_responses/**: arquitectura principal del chatbot basada en respuestas predefinidas.
-- **rag/**: workflows que utilizan **Retrieval-Augmented Generation (RAG)**.  
-   ⚠️ Estas versiones permiten que el chatbot genere respuestas utilizando modelos de IA.
-- **evaluation/**: flujos utilizados para evaluar el comportamiento y la performance de las distintas versiones desarrolladas durante el proyecto.
+* **`admin_panel/`**: contiene el código de la interfaz web para gestionar la base de conocimiento del bot.
+* **`data/`**: almacena las bases de conocimiento y los conjuntos de datos utilizados durante el desarrollo y la evaluación del chatbot.
+* **`infra/`**: agrupa todo lo relacionado con la infraestructura y el despliegue del ecosistema (archivo Docker Compose y `.env` de ejemplo para su configuración).
+* **`notebooks/`**: incluye los *Jupyter Notebooks* utilizados para calcular métricas, evaluar resultados y analizar el comportamiento del sistema.
+* **`workflows/`**: contiene todos los flujos exportados de n8n que implementan la lógica del sistema, divididos según su propósito:
+  * **`canned_responses/`**: arquitectura de un chatbot con respuestas predefinidas (**versión de producción**).
+  * **`rag/`**: flujos que implementan una arquitectura RAG (Retrieval-Augmented Generation) en una versión experimental.
+  * **`evaluation/`**: flujos creados para automatizar la evaluación y calcular métricas de las distintas versiones del chatbot que se desarrollaron a lo largo del proyecto.
