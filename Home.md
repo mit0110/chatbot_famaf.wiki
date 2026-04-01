@@ -26,9 +26,22 @@ En tercer lugar, existe una regla de derivación obligatoria a atención humana.
 
 # Arquitectura
 
-TODO: Diagrama de la arquitectura incluyendo todos los componentes
+```mermaid
+flowchart TD
+    User((🧑‍🎓 Estudiante))
+    n8n("⚙️ n8n <br />(chatbot-whatsapp.json)")
+    Redis[(⚡ Redis)]
+    Pinecone[(🧠 Pinecone)]
+    LLM[🤖 Modelo de Lenguaje]
+    Langfuse([📊 Langfuse])
 
-2. Arquitectura General
+    User -->|"1. Consulta"| n8n
+    n8n -->|"2. Verifica límite de uso"| Redis
+    n8n -->|"3. Recupera contexto"| Pinecone
+    n8n -->|"4. Envía Prompt + Contexto"| LLM
+    n8n -->|"5. Respuesta final"| User
+    n8n -.->|"6. Registra métricas"| Langfuse
+```
 
 La arquitectura del sistema está compuesta por módulos desacoplados que permiten orquestar las conversaciones, conectar con sistemas de inteligencia artificial, almacenar la base de conocimiento y monitorear el comportamiento del modelo en producción. El diseño prioriza simplicidad operativa, bajo costo de mantenimiento y trazabilidad completa de las interacciones.
 
