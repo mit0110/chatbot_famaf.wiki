@@ -8,7 +8,7 @@ Desde el punto de vista técnico y organizacional, el sistema se diseña con tre
 * Confiabilidad de la información: minimizar las alucinaciones propias de los modelos de lenguaje mediante el uso de fuentes controladas, validación de contexto y restricciones en la generación.
 * Seguridad y privacidad: garantizar que no se exponga información sensible y que el acceso esté adecuadamente autenticado cuando corresponda.
 * Bajo costo de adopción y mantenimiento: permitir una instalación simple, con requerimientos mínimos de infraestructura y sin necesidad de equipos técnicos dedicados para su operación diaria.
-* Integración multiplataforma: este bot puede ser integrado tanto con Telegram como con WhatsApp, y funciona con múltiples backends como Gemini.
+* Integración multiplataforma: este bot puede ser integrado tanto con Telegram como con WhatsApp, y funciona con múltiples backends como Gemini, Ollama y OpenAI.
 
 ## Funcionalidad
 
