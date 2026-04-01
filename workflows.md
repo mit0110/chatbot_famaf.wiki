@@ -134,6 +134,7 @@ A diferencia de los flujos para generar *embeddings* manualmente (haciendo clic 
 
 Este workflow es la **versión de producción para WhatsApp**. Mantiene el **filtrado de formato sobre las entradas** (solo texto) y ***Rate Limiting*** para proteger la infraestructura usada en [la versión para Telegram](https://github.com/mit0110/chatbot_famaf/blob/whatsapp-integration/workflows/canned-responses/experimental/chatbot-telegram.json). En su parte central, utiliza un modelo de lenguaje como evaluador para seleccionar la mejor respuesta predefinida, derivar casos sensibles o usar *fallback*. Además, incluye el guardado en Langfuse de la traza y envío de mensajes en caso de que suceda algún error procesando la consulta.
 
+> 💡 El nodo *"Establecer Campos para Rate Limiting y Longitud Máxima de Entrada"* permite configurar la cantidad de peticiones `message_limit_per_duration` y en qué intervalo de tiempo (`duration_in_sconds`). Además de la longitud máxima deseada (`max_query_size`) de las consultas entrantes.
 
 ### [`evaluation/`](https://github.com/mit0110/chatbot_famaf/tree/main/workflows/evaluation) (evaluación)
 
