@@ -279,7 +279,7 @@ ngrok http 5678 --domain=tu-subdominio-ngrok.ngrok-free.dev
 
 Abrí en el navegador: `https://tu-subdominio-ngrok.ngrok-free.dev`
 
-## 📂 Estructura del repositorio
+## Estructura del repositorio
 La organización de las carpetas dentro del proyecto es la siguiente:
 
 ```text
